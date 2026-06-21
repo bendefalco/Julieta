@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Julieta</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&family=Nunito:wght@300;400;600;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+--green-dark:#006437;
+--green:#008F4C;
+--gold:#D4AF37;
+--white:#FFFFFF;
+--glass:rgba(255,255,255,0.08);
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+font-family:'Nunito',sans-serif;
+background:linear-gradient(135deg,#001f12,#006437,#008F4C);
+color:white;
+overflow-x:hidden;
+}
+
+canvas{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+z-index:-1;
+}
+
+section{
+min-height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+padding:80px 20px;
+text-align:center;
+}
+
+h1,h2{
+font-family:'Poppins',sans-serif;
+}
+
+.glass{
+background:rgba(255,255,255,0.08);
+backdrop-filter:blur(18px);
+border:1px solid rgba(255,255,255,0.12);
+border-radius:30px;
+padding:35px;
+max-width:1000px;
+width:95%;
+box-shadow:0 20px 60px rgba(0,0,0,.3);
+}
+
+.hero-name{
+font-size:clamp(3rem,8vw,7rem);
+font-weight:800;
+}
+
+.subtitle{
+font-size:1.3rem;
+opacity:.9;
+margin-top:10px;
+}
+
+.fade{
+opacity:0;
+transform:translateY(30px);
+transition:1s;
+}
+
+.fade.show{
+opacity:1;
+transform:translateY(0);
+}
+
+.btn{
+margin-top:30px;
+padding:16px 32px;
+border:none;
+border-radius:999px;
+cursor:pointer;
+font-size:1rem;
+font-weight:700;
+background:linear-gradient(45deg,var(--gold),#f5d76e);
+color:#111;
+transition:.3s;
+}
+
+.btn:hover{
+transform:translateY(-3px) scale(1.03);
+}
+
+input{
+padding:16px;
+border:none;
+border-radius:15px;
+width:260px;
+font-size:1rem;
+margin-top:25px;
+text-align:center;
+}
+
+.message{
+margin-top:15px;
+color:#ffd86a;
+font-weight:700;
+}
+
+.chapter-title{
+font-size:3rem;
+margin-bottom:30px;
+}
+
+.paragraph{
+font-size:1.25rem;
+line-height:1.9;
+max-width:850px;
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+width:100%;
+margin-top:30px;
+}
+
+.card{
+background:var(--glass);
+backdrop-filter:blur(12px);
+padding:25px;
+border-radius:25px;
+transition:.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.highlight{
+color:var(--gold);
+font-weight:700;
+}
+
+.timeline{
+width:90%;
+max-width:900px;
+display:grid;
+gap:25px;
+margin-top:40px;
+}
+
+.time-item{
+padding:25px;
+border-left:4px solid var(--gold);
+background:rgba(255,255,255,.05);
+text-align:left;
+}
+
+.big{
+font-size:clamp(2.5rem,5vw,5rem);
+font-weight:800;
+}
+
+.hand{
+font-family:'Caveat',cursive;
+font-size:2rem;
+color:#ffd86a;
+}
+
+.list{
+font-size:1.4rem;
+line-height:2.3;
+}
+
+.progress{
+width:100%;
+height:28px;
+background:rgba(255,255,255,.12);
+border-radius:50px;
+overflow:hidden;
+margin:12px 0 25px;
+}
+
+.bar{
+height:100%;
+background:linear-gradient(90deg,var(--gold),#ffe07d);
+}
+
+.footer-ps{
+padding:40px;
+text-align:center;
+opacity:.75;
+font-size:.95rem;
+}
+
+#site{
+display:none;
+}
+
+.modal{
+position:fixed;
+inset:0;
+background:rgba(0,0,0,.75);
+display:none;
+justify-content:center;
+align-items:center;
+z-index:999;
+}
+
+.modal-content{
+background:white;
+color:#111;
+padding:30px;
+border-radius:20px;
+max-width:400px;
+text-align:center;
+}
+
+.unlock{
+animation:unlock 1.5s ease;
+}
+
+@keyframes unlock{
+0%{transform:scale(.8);opacity:0}
+100%{transform:scale(1);opacity:1}
+}
+
+.typing{
+min-height:35px;
+}
+
+@media(max-width:768px){
+.chapter-title{
+font-size:2rem;
+}
+.paragraph{
+font-size:1.05rem;
+}
+}
+
+</style>
+</head>
+<body>
+
+<canvas id="particles"></canvas>
+
+<section id="login">
+
+<div class="glass unlock">
+
+<h1 class="hero-name">Julieta</h1>
+
+<p class="subtitle">Este não é um site comum.</p>
+
+<div id="line2" class="typing"></div>
+
+<p style="margin-top:20px">
+Se você é realmente quem eu espero encontrar aqui, digite o PIN.
+</p>
+
+<input id="pin" placeholder="Digite o PIN">
+
+<br>
+
+<button class="btn" onclick="checkPin()">ENTRAR</button>
+
+<div class="message" id="msg"></div>
+
+</div>
+
+</section>
+
+<div id="site">
+
+<section>
+<h1 class="hero-name fade">Julieta</h1>
+
+<div class="paragraph fade">
+<p>Existe uma coisa curiosa sobre você.</p>
+<br>
+<p>Você continua tentando me mostrar razões para ir embora.</p>
+<br>
+<p>E eu continuo encontrando razões para ficar.</p>
+</div>
+
+<button class="btn fade" onclick="window.scrollTo({top:window.innerHeight,behavior:'smooth'})">
+Tá bom, deixa eu explicar.
+</button>
+</section>
+
+<section>
+<div class="glass fade">
+<h2 class="chapter-title">O MAIOR PROBLEMA DA SUA ESTRATÉGIA</h2>
+
+<p>Motivos para eu ir embora</p>
+<div class="progress">
+<div class="bar" style="width:25%"></div>
+</div>
+
+<p>Razões para eu ficar</p>
+<div class="progress">
+<div class="bar" style="width:100%"></div>
+</div>
+
+<div class="paragraph">
+Você realmente se esforçou.<br><br>
+Argumentou.<br>
+Explicou.<br>
+Apresentou evidências.<br>
+Pontos válidos, inclusive.<br><br>
+Mas enquanto você construía sua defesa...<br>
+Eu estava ocupado observando você.<br><br>
+E esse foi o problema.
+</div>
+</div>
+</section>
+
+<section>
+<div class="glass fade">
+<h2 class="chapter-title">O QUE VOCÊ ME CONTA X O QUE EU VEJO</h2>
+
+<div class="cards">
+
+<div class="card">
+<b>Você diz:</b><br>Tenho cicatrizes.<br><br>
+<span class="highlight">Eu vejo:</span><br>Uma pessoa que sobreviveu.
+</div>
+
+<div class="card">
+<b>Você diz:</b><br>Tenho inseguranças.<br><br>
+<span class="highlight">Eu vejo:</span><br>Uma pessoa real.
+</div>
+
+<div class="card">
+<b>Você diz:</b><br>Sou difícil.<br><br>
+<span class="highlight">Eu vejo:</span><br>Alguém que aprendeu a se proteger.
+</div>
+
+<div class="card">
+<b>Você diz:</b><br>Sou complicada.<br><br>
+<span class="highlight">Eu vejo:</span><br>Finalmente alguém interessante.
+</div>
+
+<div class="card">
+<b>Você diz:</b><br>Talvez eu não valha tudo isso.<br><br>
+<span class="highlight">Eu vejo:</span><br>Uma pessoa que ainda não enxerga metade do que transmite.
+</div>
+
+</div>
+</div>
+</section>
+
+<section>
+<div class="glass fade">
+<h2 class="chapter-title">O DETALHE QUE VOCÊ ESQUECE</h2>
+<div class="paragraph">
+Enquanto você tenta me afastar...<br><br>
+Você esquece um detalhe.<br><br>
+<span class="big">Eu gosto de você.</span><br><br>
+Muito.<br><br>
+E gosto justamente da versão que você tenta esconder.
+</div>
+</div>
+</section>
+
+<section>
+<div class="glass fade">
+<h2 class="chapter-title">SOBRE TEMPO</h2>
+
+<div class="timeline">
+
+<div class="time-item">
+<h3>1 DIA</h3>
+Ainda aqui.
+</div>
+
+<div class="time-item">
+<h3>1 SEMANA</h3>
+Ainda aqui.
+</div>
+
+<div class="time-item">
+<h3>1 MÊS</h3>
+Ainda aqui.
+</div>
+
+<div class="time-item">
+<h3>VÁRIOS MESES</h3>
+Sim. Ainda aqui.
+</div>
+
+</div>
+
+<br>
+
+<div class="paragraph">
+Não porque eu esteja contando os dias.<br>
+Mas porque algumas possibilidades merecem paciência.
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="glass fade">
+<h2 class="chapter-title">SOBRE VOCÊ SER DIFÍCIL</h2>
+
+<div class="big">
+Julieta, você se acha complicada.
+</div>
+
+<br><br>
+
+<div class="paragraph">
+Talvez seja.<br><br>
+Mas pessoas interessantes raramente vêm em versões simples.<br><br>
+Você não precisa ser menos intensa.<br>
+Menos marcada.<br>
+Menos você.
+</div>
+</div>
+</section>
+
+<section>
+<div class="glass fade">
+<h2 class="chapter-title">O QUE VOCÊ NÃO PRECISA FAZER</h2>
+
+<div class="list">
+❌ Esconder suas cicatrizes<br>
+❌ Fingir que está sempre bem<br>
+❌ Se tornar mais fácil<br>
+❌ Se provar<br>
+❌ Merecer afeto
+</div>
+
+<br><br>
+
+<div class="paragraph">
+Você não precisa conquistar o direito de ser amada.<br><br>
+Você já possui valor antes mesmo de tentar provar qualquer coisa.
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="glass fade">
+<h2 class="chapter-title">MINHA RECLAMAÇÃO OFICIAL</h2>
+
+<div class="paragraph">
+Eu tinha feito um acordo comigo mesmo.<br><br>
+
+Sentimentos complicados? Nunca mais.<br>
+Surpresas emocionais? Nunca mais.<br>
+Gostar de alguém rapidamente? Nunca mais.<br><br>
+
+Então você apareceu.<br><br>
+
+Gostaria de registrar oficialmente que isso foi uma tremenda falta de consideração com meus planos.
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="glass fade">
+<h2 class="chapter-title">A ÚNICA PESSOA QUE TEM ESSE PODER</h2>
+
+<div class="paragraph">
+
+Existe apenas uma pessoa capaz de me fazer ir embora.<br><br>
+
+Você.<br><br>
+
+Se algum dia você olhar para mim e disser:<br><br>
+
+<span class="hand">"Por favor, vá embora."</span><br><br>
+
+Eu vou.<br>
+Porque respeito suas escolhas.<br><br>
+
+Mas enquanto essa não for sua decisão...
+
+</div>
+
+<br>
+
+<div class="big">
+Minha escolha continua sendo ficar.
+</div>
+
+</div>
+</section>
+
+<section>
+<div class="glass fade">
+
+<h1 class="hero-name">Julieta</h1>
+
+<br>
+
+<div class="paragraph">
+
+Talvez tudo isso pareça loucura.<br><br>
+
+Talvez pareça exagerado.<br><br>
+
+Talvez você ainda tenha medo.<br><br>
+
+E tudo bem.<br><br>
+
+Mas se algum dia esse medo diminuir...<br><br>
+
+E você decidir ser maior do que ele...<br><br>
+
+Eu adoraria estar por perto para assistir.
+
+<br><br><br>
+
+<span class="big">
+Enquanto você tenta me mostrar razões para ir embora...
+</span>
+
+<br><br>
+
+<span class="big highlight">
+Eu continuo encontrando razões para ficar.
+</span>
+
+<br><br><br>
+
+<div class="hand">
+Com carinho.
+<br>
+Do cara que jurava que isso nunca mais aconteceria.
+<br>
+Até conhecer você.
+</div>
+
+<br><br>
+
+❤️
+
+</div>
+
+</div>
+</section>
+
+<div class="footer-ps">
+PS: Sua estratégia ainda não está funcionando.<br>
+Mas admiro sua persistência.
+</div>
+
+</div>
+
+<div class="modal" id="modal">
+<div class="modal-content">
+<h2>😂</h2>
+<p>Calma, é brincadeira, não precisa correr!</p>
+<br>
+<button class="btn" onclick="closeModal()">Fechar</button>
+</div>
+</div>
+
+<script>
+
+setTimeout(()=>{
+document.getElementById("line2").innerHTML=
+"Na verdade, ele foi feito para apenas uma pessoa.";
+},2000);
+
+function checkPin(){
+
+const pin=document.getElementById("pin").value;
+
+if(pin==="13J07"){
+
+document.getElementById("msg").innerHTML=
+`
+Olá, Julieta.<br><br>
+Que bom que você veio.<br><br>
+
+<b>Se acertou a senha, significa que vamos nos casar daqui 4 anos, temos um tempo para preparar tudo!</b>
+
+<br><br>
+
+<button class="btn" onclick="openModal()">😡 QUE?</button>
+`;
+
+setTimeout(()=>{
+document.getElementById("login").style.display="none";
+document.getElementById("site").style.display="block";
+window.scrollTo(0,0);
+showElements();
+},5000);
+
+}else{
+document.getElementById("msg").innerHTML=
+"Tenho quase certeza de que você não é a Julieta.";
+}
+}
+
+function openModal(){
+document.getElementById("modal").style.display="flex";
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+function showElements(){
+const observer=new IntersectionObserver(entries=>{
+entries.forEach(entry=>{
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+});
+});
+
+document.querySelectorAll('.fade').forEach(el=>{
+observer.observe(el);
+});
+}
+
+showElements();
+
+const canvas=document.getElementById('particles');
+const ctx=canvas.getContext('2d');
+
+canvas.width=window.innerWidth;
+canvas.height=window.innerHeight;
+
+let particles=[];
+
+for(let i=0;i<100;i++){
+particles.push({
+x:Math.random()*canvas.width,
+y:Math.random()*canvas.height,
+r:Math.random()*2+1,
+v:Math.random()*0.5+0.2
+});
+}
+
+function animate(){
+
+ctx.clearRect(0,0,canvas.width,canvas.height);
+
+particles.forEach(p=>{
+
+ctx.beginPath();
+ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+ctx.fillStyle="rgba(212,175,55,.8)";
+ctx.fill();
+
+p.y-=p.v;
+
+if(p.y<0){
+p.y=canvas.height;
+}
+
+});
+
+requestAnimationFrame(animate);
+}
+
+animate();
+
+</script>
+
+</body>
+</html>
